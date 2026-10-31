@@ -1,14 +1,33 @@
 version: 2
 updates:
+  # Rust: one grouped pull request a week for minor and patch updates. Major versions are left
+  # out: the crypto crates are pinned to the versions the Noise library (snow) uses.
   - package-ecosystem: cargo
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      rust:
+        patterns: ["*"]
+
   - package-ecosystem: gradle
     directory: /android
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      android:
+        patterns: ["*"]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
