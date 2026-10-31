@@ -1,0 +1,36 @@
+# XcodeGen spec (https://github.com/yonaskolb/XcodeGen): `xcodegen generate` creates
+# AirMouse.xcodeproj, which is not committed. Run scripts/build-core.sh first: it builds the Rust
+# core into AirMouseCore.xcframework and writes the UniFFI Swift bindings to AirMouse/Generated.
+name: AirMouse
+options:
+  bundleIdPrefix: app.airmouse
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+targets:
+  AirMouse:
+    type: application
+    platform: iOS
+    sources:
+      - path: AirMouse
+    info:
+      path: AirMouse/Info.plist
+      properties:
+        CFBundleDisplayName: AirGlide
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+        NSLocalNetworkUsageDescription: AirGlide sends your pointer and keys to the computer you paired, on this Wi-Fi network only.
+        NSBonjourServices: [_airmouse._udp]
+        NSCameraUsageDescription: The camera is used only to scan the pairing code your computer shows.
+    dependencies:
+      - framework: AirMouseCore.xcframework
+        embed: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.airmouse
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"

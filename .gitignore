@@ -1,0 +1,60 @@
+# Rust
+/target/
+**/target/
+
+# Tauri generated schemas
+companion/tray/gen/
+
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.keystore
+*.jks
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Xcode
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local AI and editor tooling
+.claude/
+.impeccable/
+.serena/
+.cursor/
+.aider*
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+
+# Local notes and experiments, not part of the project
+PLAN.md
+docs/
+core/fuzz/
+
+# Secrets — never commit
+.env
+.env.*
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+key.properties
+*.p8
+
+# iOS build outputs
+ios/AirMouseCore.xcframework/
+ios/AirMouse/Generated/
+ios/AirMouse/Info.plist
+ios/AirMouse.xcodeproj/

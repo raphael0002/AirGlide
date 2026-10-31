@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AirGlide</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="icons.js" defer></script>
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="title">
+        <p class="brand">AirGlide</p>
+        <h1 id="name">This computer</h1>
+      </div>
+      <p id="status" class="chip" role="status" aria-live="polite">Starting…</p>
+    </header>
+    <main>
+      <div id="content"></div>
+    </main>
+    <footer id="footer"></footer>
+
+    <!-- Dialogs live outside #content, so state updates never wipe what is typed in them. -->
+    <dialog id="pairing" aria-labelledby="pairing-title">
+      <h2 id="pairing-title">Scan with your phone</h2>
+      <div id="pairing-body"></div>
+      <div class="actions end">
+        <button type="button" class="text" id="pairing-toggle">Can't scan?</button>
+        <button type="button" class="tonal" id="pairing-close" autofocus>Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="approval" aria-labelledby="approval-title">
+      <div class="dialog-icon" id="approval-icon"></div>
+      <h2 id="approval-title">Allow this phone?</h2>
+      <p id="approval-text"></p>
+      <p class="muted small">Only allow it if you scanned the code yourself just now.</p>
+      <div class="actions end">
+        <button type="button" class="text" id="approval-deny">Don't allow</button>
+        <button type="button" class="primary" id="approval-allow">Allow</button>
+      </div>
+    </dialog>
+
+    <dialog id="unlock-setup" aria-labelledby="unlock-title">
+      <div class="dialog-icon" id="unlock-icon"></div>
+      <h2 id="unlock-title">Set up Remote Unlock</h2>
+      <p class="muted">Unlock this computer's lock screen from your phone, with your fingerprint or face every time.</p>
+      <form id="unlock-form" method="dialog">
+        <label for="unlock-password" class="field">
+          Your Windows password
+          <input type="password" id="unlock-password" autocomplete="current-password" required />
+        </label>
+        <p class="muted small">Encrypted at once and split: half stays in this computer's TPM, half on your phone. Nobody else ever sees it.</p>
+        <p class="error-text" id="unlock-error" role="alert" hidden></p>
+        <div class="actions end">
+          <button type="button" class="text" id="unlock-cancel">Cancel</button>
+          <button type="submit" class="primary" id="unlock-submit">Turn on</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text" class="muted"></p>
+      <div class="actions end">
+        <button type="button" class="text" id="confirm-cancel">Cancel</button>
+        <button type="button" class="danger-filled" id="confirm-ok"></button>
+      </div>
+    </dialog>
+
+    <dialog id="help" aria-labelledby="help-title">
+      <h2 id="help-title">How pairing works</h2>
+      <ol class="steps">
+        <li><span class="badge">1</span><div><h3>Install AirGlide on your phone</h3><p class="muted">Android or iPhone.</p></div></li>
+        <li><span class="badge">2</span><div><h3>Join the same Wi-Fi</h3><p class="muted">Your phone and this computer need one network.</p></div></li>
+        <li><span class="badge">3</span><div><h3>Scan the pairing code</h3><p class="muted">In the app, tap "Scan pairing code".</p></div></li>
+        <li><span class="badge">4</span><div><h3>Allow the phone here</h3><p class="muted">No phone gets in without your OK.</p></div></li>
+      </ol>
+      <div class="actions end"><button type="button" class="tonal" id="help-close">Got it</button></div>
+    </dialog>
+
+    <div id="toasts" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
+# The product name, not code: keep the default list and allow it in doc comments.
+doc-valid-idents = ["AirGlide", ".."]

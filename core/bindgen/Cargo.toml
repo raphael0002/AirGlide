@@ -1,0 +1,13 @@
+[package]
+name = "uniffi-bindgen"
+description = "Build tool: generates Kotlin and Swift bindings for airmouse-ffi."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+uniffi = { version = "=0.32.2", default-features = false, features = ["cli", "cargo-metadata"] }
+
+[lints]
+workspace = true

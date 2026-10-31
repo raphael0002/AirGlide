@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The settings window and the spotlight may listen for companion updates; nothing else from core.",
+  "windows": ["main", "spotlight"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

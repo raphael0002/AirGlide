@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img">
+  <title>App Name</title>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3B5BFF"/><stop offset="1" stop-color="#7B4DFF"/></linearGradient></defs>
+  <rect width="256" height="256" rx="60" fill="url(#g)"/>
+  <path fill="#FFFFFF" transform="translate(17.92 17.92) scale(0.86)" d="M65.96 74.13A6.26 6.26 0 0 1 74.13 65.96L190.81 114.29A9.2 9.2 0 0 1 189.75 131.65A83.48 83.48 0 0 0 131.65 189.75A9.2 9.2 0 0 1 114.29 190.81Z"/>
+</svg>

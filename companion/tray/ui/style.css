@@ -1,0 +1,215 @@
+/* AirGlide tray window. Colors only from tokens.css roles: depth from surface
+   container steps, no shadows or gradients, one filled primary action per page. */
+:root { font-family: var(--font-sans); --spring: cubic-bezier(0.42, 1.67, 0.21, 0.9); }
+/* The window scrolls, but without a visible bar: it is narrow, and the bar crowded the cards. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-size: 14px;
+  line-height: 1.45;
+}
+main { flex: 1; }
+h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+h2 { margin: 0; font-size: 16px; font-weight: 600; }
+h3 { margin: 0; font-size: 14px; font-weight: 600; }
+p { margin: 0; }
+.muted { color: var(--on-surface-variant); }
+.small { font-size: 12px; }
+.center { text-align: center; }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; word-break: break-all; }
+.icon { width: 20px; height: 20px; fill: currentColor; flex: none; }
+
+/* Header: brand, computer name, and a status chip on the right. */
+header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); padding: 0 var(--space-2) var(--space-4); }
+.brand { color: var(--primary); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: var(--space-1); }
+.chip {
+  flex: none; margin-top: var(--space-1); padding: 4px 12px; border-radius: var(--radius-full);
+  background: var(--surface-container-high); color: var(--on-surface-variant); font-size: 12px; font-weight: 600;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.chip.good { background: var(--good-container); color: var(--on-good-container); }
+.chip.attention { background: var(--primary-container); color: var(--on-primary-container); }
+.chip.error { background: var(--error-container); color: var(--on-error-container); }
+
+/* Cards. */
+.card {
+  background: var(--surface-container-low); border-radius: var(--radius-lg); padding: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
+
+.hero { display: grid; justify-items: center; text-align: center; gap: var(--space-2); padding: var(--space-6) var(--space-4); }
+.hero-icon {
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-lg);
+  background: var(--secondary-container); color: var(--on-secondary-container); margin-bottom: var(--space-2);
+}
+.hero-icon .icon { width: 28px; height: 28px; }
+.hero .muted { max-width: 300px; }
+.hero.connected { background: var(--primary-container); color: var(--on-primary-container); }
+.hero.connected .muted, .hero.connected .note { color: var(--on-primary-container); }
+.hero.connected .hero-icon { background: var(--primary); color: var(--on-primary); }
+.hero.error { background: var(--error-container); color: var(--on-error-container); }
+.hero.error .muted { color: var(--on-error-container); }
+.hero.error .hero-icon { background: var(--error); color: var(--on-error); }
+.note { font-size: 12px; max-width: 300px; }
+
+.banner { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); background: var(--primary-container); color: var(--on-primary-container); }
+.banner.error { background: var(--error-container); color: var(--on-error-container); }
+
+/* Waiting: a calm ring, still when the system asks for reduced motion. */
+.pulse {
+  display: block; width: 28px; height: 28px; margin-top: var(--space-2); border-radius: var(--radius-full);
+  border: 3px solid var(--outline-variant); border-top-color: var(--primary); animation: spin 1.2s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+
+/* Link quality: bars in the status color, the rest outline-variant, then "1.2 ms · Good". */
+.signal { display: inline-flex; align-items: center; gap: var(--space-2); }
+.bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.bars span { width: 3px; border-radius: 1px; background: var(--outline-variant); }
+.bars span:nth-child(1) { height: 4px; }
+.bars span:nth-child(2) { height: 8px; }
+.bars span:nth-child(3) { height: 12px; }
+.bars.good .on { background: var(--good); }
+.bars.fair .on { background: var(--fair); }
+.bars.poor .on { background: var(--error); }
+.hero.connected .bars span:not(.on) { background: var(--on-primary-container); opacity: 0.38; }
+.signal .num { font-weight: 600; }
+
+/* List rows: icon, two lines of text, one trailing action. */
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.row { display: flex; align-items: center; gap: var(--space-3); min-height: 48px; }
+.list .row { padding: var(--space-1) var(--space-2); margin: 0 calc(-1 * var(--space-2)); border-radius: var(--radius-md); }
+.list .row:hover { background: color-mix(in srgb, var(--on-surface) 6%, transparent); }
+label.row { cursor: pointer; }
+.row-icon {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-full); flex: none;
+  background: var(--surface-container-high); color: var(--on-surface-variant);
+}
+.row-text { flex: 1; display: grid; min-width: 0; }
+.pill {
+  display: inline-block; margin-left: var(--space-1); padding: 0 8px; border-radius: var(--radius-full);
+  font-size: 11px; font-weight: 600; vertical-align: 1px;
+  background: var(--surface-container-highest); color: var(--on-surface-variant);
+}
+.pill.on { background: var(--good-container); color: var(--on-good-container); }
+.pill.phone { background: var(--primary-container); color: var(--on-primary-container); }
+.pill.paused, .pill.disabled, .pill.broken { background: var(--error-container); color: var(--on-error-container); }
+
+footer { padding: var(--space-2) var(--space-2) 0; color: var(--on-surface-variant); font-size: 12px; text-align: center; }
+
+/* Buttons: pills that squash on press and spring back; color fades, never bounces. */
+.actions { display: flex; gap: var(--space-2); margin-top: var(--space-4); flex-wrap: wrap; }
+.actions.center { justify-content: center; }
+.actions.end { justify-content: flex-end; }
+button {
+  font: inherit; font-weight: 600; min-height: 40px; padding: 0 var(--space-4);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  border-radius: var(--radius-full); border: 1px solid var(--outline); background: transparent;
+  color: var(--primary); cursor: pointer;
+  transition: border-radius 350ms var(--spring), transform 350ms var(--spring), background-color 150ms ease;
+}
+button:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); }
+button:active { border-radius: var(--radius-md); transform: scale(0.94); transition-duration: 90ms; }
+button:disabled {
+  cursor: default; border-color: transparent; transform: none;
+  background: color-mix(in srgb, var(--on-surface) 12%, transparent); color: color-mix(in srgb, var(--on-surface) 38%, transparent);
+}
+button.primary { background: var(--primary); color: var(--on-primary); border-color: transparent; }
+button.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--on-primary) 8%, var(--primary)); }
+button.tonal { background: var(--secondary-container); color: var(--on-secondary-container); border-color: transparent; }
+button.tonal:hover { background: color-mix(in srgb, var(--on-secondary-container) 8%, var(--secondary-container)); }
+button.text { border-color: transparent; padding-inline: var(--space-3); }
+button.danger { color: var(--error); }
+button.danger-filled { background: var(--error); color: var(--on-error); border-color: transparent; }
+button.small-button { min-height: 32px; padding: 0 var(--space-3); font-size: 13px; }
+button.small-button .icon { width: 16px; height: 16px; }
+button.icon-button { width: 36px; min-height: 36px; padding: 0; border-color: transparent; color: var(--on-surface-variant); }
+button.icon-button .icon { width: 18px; height: 18px; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+/* Switch from a native checkbox: off has an outline, on fills primary; the thumb springs. */
+input[role="switch"] {
+  appearance: none; flex: none; width: 52px; height: 32px; margin: 0; border-radius: var(--radius-full);
+  border: 2px solid var(--outline); background: var(--surface-container-highest); position: relative; cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+/* The thumb grows when on (M3): scale only, so nothing is laid out again. */
+input[role="switch"]::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: var(--radius-full);
+  background: var(--outline); transform: scale(0.67); transition: transform 350ms var(--spring), background-color 150ms ease;
+}
+input[role="switch"]:checked { background: var(--primary); border-color: var(--primary); }
+input[role="switch"]:checked::after { background: var(--on-primary); transform: translateX(20px) scale(1); }
+
+/* Dialogs: centred sheets over a scrim, springing in. */
+dialog {
+  width: min(360px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; scrollbar-width: none;
+  border: none; border-radius: var(--radius-xl); padding: var(--space-6);
+  background: var(--surface-container-high); color: var(--on-surface);
+}
+dialog[open] { animation: pop 350ms var(--spring); }
+dialog::backdrop { background: color-mix(in srgb, var(--scrim) 50%, transparent); }
+@keyframes pop { from { opacity: 0; transform: scale(0.92); } }
+dialog h2 { font-size: 20px; margin-bottom: var(--space-2); }
+dialog > p, dialog form > p { margin-bottom: var(--space-3); }
+.dialog-icon { display: grid; place-items: center; color: var(--secondary); margin-bottom: var(--space-3); }
+.dialog-icon .icon { width: 28px; height: 28px; }
+#approval, #unlock-setup { text-align: center; }
+#approval .actions, #unlock-setup .actions { justify-content: center; }
+.qr { display: block; width: 232px; height: 232px; margin: var(--space-4) auto var(--space-3); background: #fff; border-radius: var(--radius-md); padding: var(--space-2); }
+#pairing-body .small { margin-top: var(--space-2); }
+.expired { display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-4) 0; text-align: center; }
+.expired .icon { width: 36px; height: 36px; color: var(--on-surface-variant); }
+
+/* Typed pairing codes: label above value, codes in groups of four. */
+.codes { margin: var(--space-4) 0 0; display: grid; gap: var(--space-1); }
+.codes dt { color: var(--on-surface-variant); font-size: 12px; }
+.codes dd {
+  margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md);
+  background: var(--surface-container-highest); font-size: 15px; letter-spacing: 0.04em;
+}
+
+.steps { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-4); }
+.steps li { display: grid; grid-template-columns: 28px 1fr; gap: var(--space-3); }
+.badge {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-full);
+  background: var(--primary); color: var(--on-primary); font-size: 13px; font-weight: 600;
+}
+
+/* Remote Unlock setup. */
+.field { display: grid; gap: var(--space-1); margin: var(--space-2) 0 var(--space-3); font-weight: 600; text-align: left; }
+.field input {
+  font: inherit; font-weight: 400; min-height: 48px; padding: 0 var(--space-4); border-radius: var(--radius-md);
+  border: 1px solid var(--outline); background: var(--surface-container-highest); color: var(--on-surface);
+}
+.error-text { color: var(--error); margin-bottom: var(--space-3); }
+
+/* Toasts: an inverse snackbar at the bottom; errors in the error container. */
+#toasts {
+  position: fixed; left: var(--space-4); right: var(--space-4); bottom: var(--space-4);
+  display: grid; gap: var(--space-2); pointer-events: none; z-index: 10;
+}
+.toast {
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-md);
+  background: var(--inverse-surface); color: var(--inverse-on-surface); font-weight: 500;
+  animation: rise 350ms var(--spring); transition: opacity 300ms ease, transform 300ms ease;
+}
+.toast.error { background: var(--error-container); color: var(--on-error-container); }
+.toast.leaving { opacity: 0; transform: translateY(8px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  button, input[role="switch"]::after { transition: background-color 150ms ease; }
+  button:active { transform: none; }
+}

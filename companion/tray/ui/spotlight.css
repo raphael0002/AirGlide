@@ -1,0 +1,13 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+#shade {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: transparent;
+}

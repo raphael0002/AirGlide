@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="WidgetButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:layout_marginEnd">4dp</item>
+        <item name="android:background">@drawable/widget_button</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:tint">@color/widget_on</item>
+    </style>
+
+    <style name="WidgetButton.Primary">
+        <item name="android:background">@drawable/widget_button_primary</item>
+        <item name="android:tint">@color/widget_on_primary_container</item>
+    </style>
+
+    <!-- A labelled widget button: icon over a word, centred together, so each action reads
+         without guessing. -->
+    <style name="WidgetTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:layout_marginEnd">4dp</item>
+        <item name="android:background">@drawable/widget_button</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="WidgetTile.Primary">
+        <item name="android:background">@drawable/widget_button_primary</item>
+    </style>
+
+    <style name="WidgetTileIcon">
+        <item name="android:layout_width">28dp</item>
+        <item name="android:layout_height">28dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">@color/widget_on</item>
+    </style>
+
+    <style name="WidgetTileIcon.Primary">
+        <item name="android:tint">@color/widget_on_primary_container</item>
+    </style>
+
+    <style name="WidgetTileLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/widget_on</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="WidgetTileLabel.Primary">
+        <item name="android:textColor">@color/widget_on_primary_container</item>
+    </style>
+</resources>

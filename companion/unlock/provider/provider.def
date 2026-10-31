@@ -1,0 +1,4 @@
+LIBRARY airglide-provider
+EXPORTS
+    DllCanUnloadNow PRIVATE
+    DllGetClassObject PRIVATE

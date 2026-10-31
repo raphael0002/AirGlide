@@ -1,0 +1,4 @@
+# AirGlide: lets the user at the local seat create the companion's virtual mouse and keyboard.
+# "uaccess" grants access only to the logged-in, active local user (systemd-logind ACLs), never
+# to remote sessions or a whole group. The companion itself never runs as root.
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"

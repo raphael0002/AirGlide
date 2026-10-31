@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:id="@+id/widget_header"
+        android:layout_width="match_parent"
+        tools:ignore="UseCompoundDrawables"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/brand_symbol" />
+
+        <TextView
+            android:id="@+id/widget_status"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="@string/widget_tap_to_connect"
+            android:textColor="@color/widget_on"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/widget_previous"
+            style="@style/WidgetButton"
+            android:contentDescription="@string/present_previous"
+            android:src="@drawable/sym_navigate_before" />
+
+        <ImageButton
+            android:id="@+id/widget_play"
+            style="@style/WidgetButton.Primary"
+            android:contentDescription="@string/media_play_pause"
+            android:src="@drawable/sym_play_pause" />
+
+        <ImageButton
+            android:id="@+id/widget_next"
+            style="@style/WidgetButton"
+            android:contentDescription="@string/present_next"
+            android:src="@drawable/sym_navigate_next" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/widget_volume_down"
+            style="@style/WidgetButton"
+            android:contentDescription="@string/media_volume_down"
+            android:src="@drawable/sym_volume_down" />
+
+        <ImageButton
+            android:id="@+id/widget_volume_up"
+            style="@style/WidgetButton"
+            android:contentDescription="@string/media_volume_up"
+            android:src="@drawable/sym_volume_up" />
+    </LinearLayout>
+</LinearLayout>

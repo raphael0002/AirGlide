@@ -1,0 +1,22 @@
+[package]
+name = "airmouse-core"
+description = "Shared Air Mouse core: motion processing, packet codec and Noise session."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# Noise protocol framework. Only the primitives we use: 25519, ChaChaPoly, BLAKE2s.
+snow = { version = "=0.10.0", default-features = false, features = ["default-resolver", "use-curve25519", "use-chacha20poly1305", "use-blake2", "use-getrandom"] }
+# Already in the tree via snow; used directly for session ids, key wiping and deriving a
+# stored private key's public half exactly as snow does.
+curve25519-dalek = { version = "=4.1.3", default-features = false }
+# Remote Unlock seals the stored password (already in the tree via snow, same version).
+chacha20poly1305 = { version = "=0.10.1", default-features = false, features = ["alloc"] }
+getrandom = "=0.3.4"
+zeroize = "=1.9.1"
+

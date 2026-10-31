@@ -1,0 +1,10 @@
+# Same exceptions as deny.toml (basic-toml; zbus 5; Tauri's GTK3 stack on Linux).
+[advisories]
+ignore = [
+  "RUSTSEC-2026-0374",
+  "RUSTSEC-2026-0370",
+  "RUSTSEC-2026-0371",
+  "RUSTSEC-2026-0372",
+  "RUSTSEC-2024-0370",
+  "RUSTSEC-2024-0429",
+]

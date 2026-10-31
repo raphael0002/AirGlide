@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "build": {
+    "beforeBuildCommand": "cargo build --release --locked -p airmouse-unlock && unlock\\provider\\build.cmd"
+  },
+  "bundle": {
+    "resources": {
+      "../../target/release/airglide-unlock-service.exe": "unlock/airglide-unlock-service.exe",
+      "../../target/provider/airglide-provider.dll": "unlock/airglide-provider.dll",
+      "../unlock/install.ps1": "unlock/install.ps1"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "perMachine",
+        "installerHooks": "installer-hooks.nsh"
+      }
+    }
+  }
+}

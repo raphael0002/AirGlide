@@ -1,0 +1,55 @@
+# cargo-deny policy. Run: cargo deny check
+
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+ignore = [
+  # Informational "unmaintained", no vulnerability. Reaches only the uniffi-bindgen build tool
+  # (uniffi_bindgen -> askama -> basic-toml), never the shipped airmouse-ffi library.
+  # Revisit when UniFFI moves askama off basic-toml.
+  { id = "RUSTSEC-2026-0374", reason = "build-tool-only unmaintained notice" },
+  # Informational "unmaintained", no vulnerability: zbus 6 absorbed zvariant, zvariant_derive and
+  # zbus_names, but secret-service (the Linux keyring backend) still depends on zbus 5. Linux
+  # only. Revisit when secret-service moves to zbus 6.
+  { id = "RUSTSEC-2026-0370", reason = "zbus 5 split-crate unmaintained notice" },
+  { id = "RUSTSEC-2026-0371", reason = "zbus 5 split-crate unmaintained notice" },
+  { id = "RUSTSEC-2026-0372", reason = "zbus 5 split-crate unmaintained notice" },
+  # Tauri's Linux webview stack (wry/tao on GTK3, glib 0.18), Linux tray build only; no upgrade
+  # exists until Tauri moves to GTK4. proc-macro-error is a build-time proc macro (unmaintained);
+  # glib's unsound VariantStrIter is never used by Air Mouse code.
+  { id = "RUSTSEC-2024-0370", reason = "build-time proc macro in Tauri's GTK3 stack" },
+  { id = "RUSTSEC-2024-0429", reason = "glib 0.18 VariantStrIter, unused, Tauri GTK3 stack" },
+]
+
+[licenses]
+version = 2
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Unicode-3.0",
+  "Zlib",
+  "MPL-2.0",
+]
+confidence-threshold = 0.9
+unused-allowed-license = "allow"
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
