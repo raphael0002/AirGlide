@@ -13,7 +13,7 @@ path = "src/main.rs"
 [dependencies]
 airmouse-core = { path = "../../core" }
 airmouse-companion = { path = ".." }
-getrandom = "=0.3.4"
+getrandom = "=0.4.3"
 zeroize = "=1.9.1"
 
 [target.'cfg(windows)'.dependencies]

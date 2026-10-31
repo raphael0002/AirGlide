@@ -45,7 +45,7 @@ dependencies = [
  "airmouse-core",
  "apple-native-keyring-store",
  "evdev",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "if-addrs",
  "keyring-core",
  "mdns-sd",
@@ -65,7 +65,7 @@ version = "0.1.0"
 dependencies = [
  "chacha20poly1305",
  "curve25519-dalek",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "snow",
  "zeroize",
 ]
@@ -100,7 +100,7 @@ version = "0.1.0"
 dependencies = [
  "airmouse-companion",
  "airmouse-core",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "windows-sys 0.61.2",
  "zeroize",
 ]

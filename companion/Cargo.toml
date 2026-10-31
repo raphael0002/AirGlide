@@ -9,7 +9,7 @@ publish.workspace = true
 [dependencies]
 airmouse-core = { path = "../core" }
 # Pairing tokens (already in the tree via the core).
-getrandom = "=0.3.4"
+getrandom = "=0.4.3"
 # Wipes the identity key read back from secure storage (already in the tree).
 zeroize = "=1.9.1"
 # Bonjour/mDNS advertisement so phones find the companion without typing an address.
