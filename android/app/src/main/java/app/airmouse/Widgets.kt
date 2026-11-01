@@ -13,6 +13,7 @@ import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.view.View
 import android.widget.RemoteViews
+import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.annotation.RequiresApi
 import androidx.annotation.StringRes
@@ -21,11 +22,17 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.core.content.edit
 import app.airmouse.core.PowerAction
 
 /** What the home-screen remote's buttons do. Slides use the arrow keys every presentation app accepts. */
@@ -254,6 +261,10 @@ private fun Context.mainScreen(): Intent =
 
 /** Quick Settings tile: unlock the computer with a fingerprint or face (opens the app to ask). */
 class UnlockTile : TileService() {
+    override fun onTileAdded() = markTile(this, UnlockTile::class.java, true)
+
+    override fun onTileRemoved() = markTile(this, UnlockTile::class.java, false)
+
     override fun onStartListening() {
         AirSession.init(this)
         val name = AirSession.paired.value.lastOrNull()?.name
@@ -272,6 +283,10 @@ class UnlockTile : TileService() {
 
 /** Quick Settings tile: lock the connected computer at once; otherwise opens the app. */
 class LockTile : TileService() {
+    override fun onTileAdded() = markTile(this, LockTile::class.java, true)
+
+    override fun onTileRemoved() = markTile(this, LockTile::class.java, false)
+
     override fun onStartListening() {
         AirSession.init(this)
         val connected = AirSession.state.value == LinkState.Connected
@@ -312,7 +327,7 @@ fun HomeShortcuts(colors: ListItemColors) {
             "add_computer_widget",
             colors
         ) {
-            widgets.requestPinAppWidget(ComponentName(context, ComputerWidget::class.java), null, null)
+            pinWidget(context, widgets, ComputerWidget::class.java)
         }
         AddRow(
             R.drawable.sym_play_circle,
@@ -321,22 +336,47 @@ fun HomeShortcuts(colors: ListItemColors) {
             "add_remote_widget",
             colors
         ) {
-            widgets.requestPinAppWidget(ComponentName(context, RemoteWidget::class.java), null, null)
+            pinWidget(context, widgets, RemoteWidget::class.java)
         }
     }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        AddRow(
+        TileRow(
+            UnlockTile::class.java,
             R.drawable.sym_fingerprint,
             R.string.tile_unlock_label,
             R.string.add_unlock_tile_hint,
             "add_unlock_tile",
             colors
-        ) {
-            addTile(context, UnlockTile::class.java, R.string.tile_unlock_label, R.drawable.sym_fingerprint)
-        }
-        AddRow(R.drawable.sym_lock, R.string.tile_lock_label, R.string.add_lock_tile_hint, "add_lock_tile", colors) {
-            addTile(context, LockTile::class.java, R.string.tile_lock_label, R.drawable.sym_lock)
-        }
+        )
+        TileRow(
+            LockTile::class.java,
+            R.drawable.sym_lock,
+            R.string.tile_lock_label,
+            R.string.add_lock_tile_hint,
+            "add_lock_tile",
+            colors
+        )
+    }
+}
+
+/**
+ * A Quick Settings tile row. Add asks Android and every answer is shown: when the tile is already
+ * there Android adds nothing and says nothing. A tile already in Quick Settings shows as Added.
+ */
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+@Composable
+private fun TileRow(
+    tile: Class<out TileService>,
+    @DrawableRes icon: Int,
+    @StringRes label: Int,
+    @StringRes detail: Int,
+    tag: String,
+    colors: ListItemColors
+) {
+    val context = LocalContext.current
+    var added by remember { mutableStateOf(isTileAdded(context, tile)) }
+    AddRow(icon, label, detail, tag, colors, added) {
+        addTile(context, tile, label, icon) { added = it }
     }
 }
 
@@ -347,6 +387,7 @@ private fun AddRow(
     @StringRes detail: Int,
     tag: String,
     colors: ListItemColors,
+    added: Boolean = false,
     onAdd: () -> Unit
 ) {
     ListItem(
@@ -354,22 +395,77 @@ private fun AddRow(
         headlineContent = { Text(stringResource(title)) },
         supportingContent = { Text(stringResource(detail)) },
         trailingContent = {
-            OutlinedButton(
-                onClick = onAdd,
-                shapes = ButtonDefaults.shapes(),
-                modifier = Modifier.pressBounce().testTag(tag)
-            ) { Text(stringResource(R.string.add)) }
+            if (added) {
+                // Still tappable: Android then says where to find it.
+                TextButton(onClick = onAdd, shapes = ButtonDefaults.shapes(), modifier = Modifier.testTag(tag)) {
+                    Text(stringResource(R.string.added))
+                }
+            } else {
+                OutlinedButton(
+                    onClick = onAdd,
+                    shapes = ButtonDefaults.shapes(),
+                    modifier = Modifier.pressBounce().testTag(tag)
+                ) { Text(stringResource(R.string.add)) }
+            }
         },
         colors = colors
     )
 }
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-private fun addTile(context: Context, tile: Class<out TileService>, @StringRes label: Int, @DrawableRes icon: Int) {
-    context.getSystemService(StatusBarManager::class.java)?.requestAddTileService(
+private fun addTile(
+    context: Context,
+    tile: Class<out TileService>,
+    @StringRes label: Int,
+    @DrawableRes icon: Int,
+    onAdded: (Boolean) -> Unit
+) {
+    val name = context.getString(label)
+    val manager = context.getSystemService(StatusBarManager::class.java)
+    if (manager == null) {
+        toast(context, context.getString(R.string.tile_add_failed, name))
+        return
+    }
+    manager.requestAddTileService(
         ComponentName(context, tile),
-        context.getString(label),
+        name,
         Icon.createWithResource(context, icon),
         context.mainExecutor
-    ) {}
+    ) { result ->
+        val inQuickSettings =
+            result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED ||
+                result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED
+        if (inQuickSettings) markTile(context, tile, true)
+        onAdded(inQuickSettings)
+        when (result) {
+            StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED -> toast(
+                context,
+                context.getString(R.string.tile_added, name)
+            )
+
+            StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED ->
+                toast(context, context.getString(R.string.tile_already_added, name))
+
+            StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_NOT_ADDED -> Unit
+
+            else -> toast(context, context.getString(R.string.tile_add_failed, name))
+        }
+    }
 }
+
+private fun pinWidget(context: Context, widgets: AppWidgetManager, widget: Class<*>) {
+    if (!widgets.requestPinAppWidget(ComponentName(context, widget), null, null)) {
+        toast(context, context.getString(R.string.widget_add_failed))
+    }
+}
+
+private fun toast(context: Context, text: String) = Toast.makeText(context, text, Toast.LENGTH_LONG).show()
+
+/** Whether a tile is in Quick Settings, as its service last heard (onTileAdded/onTileRemoved). */
+private fun isTileAdded(context: Context, tile: Class<*>): Boolean =
+    context.getSharedPreferences(TILES, Context.MODE_PRIVATE).getBoolean(tile.simpleName, false)
+
+private fun markTile(context: Context, tile: Class<*>, added: Boolean) =
+    context.getSharedPreferences(TILES, Context.MODE_PRIVATE).edit { putBoolean(tile.simpleName, added) }
+
+private const val TILES = "tiles"

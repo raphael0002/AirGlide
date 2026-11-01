@@ -257,6 +257,11 @@
     <string name="tile_locked">Locked</string>
     <string name="section_shortcuts">Widgets and tiles</string>
     <string name="add">Add</string>
+    <string name="added">Added</string>
+    <string name="tile_added">%1$s added to Quick Settings</string>
+    <string name="tile_already_added">%1$s is already in Quick Settings. Swipe down twice to find it.</string>
+    <string name="tile_add_failed">Couldn’t add %1$s. Swipe down twice, tap the pencil and drag it into Quick Settings.</string>
+    <string name="widget_add_failed">Your home screen can’t add widgets from here. Touch and hold the home screen, then choose Widgets and AirGlide.</string>
     <string name="back">Back</string>
     <string name="add_computer_widget">Computer widget</string>
     <string name="add_remote_widget">Remote widget</string>
