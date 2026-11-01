@@ -4,8 +4,9 @@
 # Needs macOS with Xcode and the Rust targets aarch64-apple-ios and aarch64-apple-ios-sim.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+# iOS links the core statically; the crate itself builds only the shared library Android uses.
 for target in aarch64-apple-ios aarch64-apple-ios-sim; do
-  cargo build --locked -p airmouse-ffi --release --target "$target"
+  cargo rustc --locked -p airmouse-ffi --lib --release --target "$target" --crate-type staticlib
 done
 out=ios/AirMouse/Generated
 mkdir -p "$out"

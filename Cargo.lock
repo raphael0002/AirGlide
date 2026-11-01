@@ -40,7 +40,7 @@ dependencies = [
 
 [[package]]
 name = "airmouse-companion"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "airmouse-core",
  "apple-native-keyring-store",
@@ -61,7 +61,7 @@ dependencies = [
 
 [[package]]
 name = "airmouse-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chacha20poly1305",
  "curve25519-dalek",
@@ -72,7 +72,7 @@ dependencies = [
 
 [[package]]
 name = "airmouse-ffi"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "airmouse-core",
  "socket2",
@@ -82,7 +82,7 @@ dependencies = [
 
 [[package]]
 name = "airmouse-tray"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "airmouse-companion",
  "airmouse-core",
@@ -96,7 +96,7 @@ dependencies = [
 
 [[package]]
 name = "airmouse-unlock"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "airmouse-companion",
  "airmouse-core",
@@ -4887,7 +4887,7 @@ dependencies = [
 
 [[package]]
 name = "uniffi-bindgen"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "uniffi",
 ]

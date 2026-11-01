@@ -90,8 +90,8 @@ android {
         applicationId = "app.airmouse"
         minSdk = 28 // Android 9: first release with BluetoothHidDevice.
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
         // Only ABIs the Rust core is built for; JNA ships more, which would crash on load.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         // Opt-in crash reporting: the Sentry project's DSN (a public client key), from
