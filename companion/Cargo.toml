@@ -11,9 +11,9 @@ airmouse-core = { path = "../core" }
 # Pairing tokens (already in the tree via the core).
 getrandom = "=0.3.4"
 # Wipes the identity key read back from secure storage (already in the tree).
-zeroize = "=1.9.1"
+zeroize = "=1.9.2"
 # Bonjour/mDNS advertisement so phones find the companion without typing an address.
-mdns-sd = { version = "=0.21.6", default-features = false }
+mdns-sd = { version = "=0.21.7", default-features = false }
 # Lists this computer's interface addresses to find private-VPN ones (already in the tree via mdns-sd).
 if-addrs = "=0.15.0"
 # QR code for pairing, rendered as text in the console.
