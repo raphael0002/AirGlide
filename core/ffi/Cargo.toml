@@ -16,7 +16,7 @@ uniffi = { version = "=0.32.2", default-features = false }
 # DSCP EF marking (IP_TOS / IPV6_TCLASS), which std::net cannot set.
 socket2 = { version = "=0.6.5", features = ["all"] }
 # Wipes a stored private key handed over from the platform (already in the tree).
-zeroize = "=1.9.1"
+zeroize = "=1.9.2"
 
 [lints]
 workspace = true

@@ -14,7 +14,7 @@ path = "src/main.rs"
 airmouse-core = { path = "../../core" }
 airmouse-companion = { path = ".." }
 getrandom = "=0.3.4"
-zeroize = "=1.9.1"
+zeroize = "=1.9.2"
 
 [target.'cfg(windows)'.dependencies]
 # The same raw Win32 bindings the companion uses: service control, named pipes with an access
