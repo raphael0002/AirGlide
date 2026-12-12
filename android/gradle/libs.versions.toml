@@ -1,21 +1,21 @@
 [versions]
-agp = "9.5.0"
-kotlin = "2.4.21"
+agp = "9.5.3"
+kotlin = "2.5.0"
 ktlintGradle = "14.2.0"
 ktlint = "1.8.0"
 ndk = "28.2.13676358"
-compose-bom = "2026.09.00"
+compose-bom = "2026.12.00"
 # Material 3 Expressive (MaterialExpressiveTheme, motion scheme, ShortNavigationBar, ToggleButton,
 # LoadingIndicator) ships in 1.5.0; the BOM still pins 1.4.0. Pinned exactly.
-material3 = "1.5.0-beta02"
+material3 = "1.6.0-alpha02"
 activity-compose = "1.13.0"
 lifecycle = "2.11.0"
 core-ktx = "1.18.0"
-coroutines = "1.9.0"
+coroutines = "1.11.0"
 jna = "5.19.1"
 code-scanner = "16.1.0"
-billing = "9.1.0"
-sentry = "8.62.0"
+billing = "9.2.1"
+sentry = "8.67.0"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity-compose" }
