@@ -24,11 +24,11 @@ tauri = { version = "=2.12.5", features = ["tray-icon", "image-png", "macos-priv
 # paired phones can connect without anyone opening it first.
 tauri-plugin-autostart = "=2.7.0"
 # The window's view state crosses Tauri's IPC as JSON (both already in Tauri's tree).
-serde = { version = "=1.0.229", features = ["derive"] }
+serde = { version = "=1.0.230", features = ["derive"] }
 # Pairing QR code as SVG for the window (already a companion dependency; adds the SVG renderer).
 qrcode = { version = "=0.14.1", default-features = false, features = ["svg"] }
 # Wipes the Remote Unlock password typed in the window (already a companion dependency).
-zeroize = "=1.9.1"
+zeroize = "=1.9.2"
 
 [lints]
 workspace = true
