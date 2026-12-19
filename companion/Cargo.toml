@@ -11,15 +11,15 @@ airmouse-core = { path = "../core" }
 # Pairing tokens (already in the tree via the core).
 getrandom = "=0.3.4"
 # Wipes the identity key read back from secure storage (already in the tree).
-zeroize = "=1.9.1"
+zeroize = "=1.9.2"
 # Bonjour/mDNS advertisement so phones find the companion without typing an address.
-mdns-sd = { version = "=0.21.6", default-features = false }
+mdns-sd = { version = "=0.21.7", default-features = false }
 # Lists this computer's interface addresses to find private-VPN ones (already in the tree via mdns-sd).
 if-addrs = "=0.15.0"
 # QR code for pairing, rendered as text in the console.
 qrcode = { version = "=0.14.1", default-features = false }
 # OS secure storage API for the identity key and paired phones (the store is per platform below).
-keyring-core = { version = "=1.0.1" }
+keyring-core = { version = "=1.1.0" }
 
 [target.'cfg(windows)'.dependencies]
 # Windows Credential Manager backend for keyring-core.
@@ -45,7 +45,7 @@ windows-sys = { version = "=0.61.2", features = [
 
 [target.'cfg(target_os = "macos")'.dependencies]
 # Login Keychain backend for keyring-core.
-apple-native-keyring-store = { version = "=1.0.2", features = ["keychain"] }
+apple-native-keyring-store = { version = "=1.0.3", features = ["keychain"] }
 # Apple's Quartz Event Services (CGEventPost, Accessibility checks, display bounds); objc2 is the
 # binding family Tauri itself uses on macOS.
 objc2-core-graphics = { version = "=0.3.2", default-features = false, features = [
